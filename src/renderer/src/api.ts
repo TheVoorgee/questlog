@@ -2,9 +2,16 @@ import { useEffect, useState } from 'react'
 import type { Action, AppState } from '@shared/types'
 import type { QuestlogApi } from '../../preload'
 
+/** Tombol jendela buatan sendiri (versi Tauri; Electron memakai tombol bawaan Windows). */
+export interface WindowControls {
+  minimize: () => void
+  toggleMaximize: () => void
+  close: () => void
+}
+
 declare global {
   interface Window {
-    questlog: QuestlogApi
+    questlog: QuestlogApi & { win?: WindowControls }
   }
 }
 

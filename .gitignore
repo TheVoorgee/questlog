@@ -9,3 +9,6 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+out-tauri/
+src-tauri/target/
+src-tauri/gen/

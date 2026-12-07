@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Questlog",
+  "version": "0.7.0",
+  "identifier": "com.questlog.tauri",
+  "build": {
+    "beforeDevCommand": "npx vite -c vite.tauri.config.ts",
+    "beforeBuildCommand": "npx vite build -c vite.tauri.config.ts",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../out-tauri"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: blob: https://*.hoyoverse.com https://*.mihoyo.com https://assets-webview-umamusume-en.akamaized.net https://upload-os-bbs.hoyolab.com https://hw-media-cdn-mingchao.kurogame.com https://cdn.leekduck.com",
+        "font-src": "'self' data:",
+        "connect-src": "ipc: http://ipc.localhost"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Questlog",
+    "shortDescription": "Asisten jadwal game",
+    "category": "Utility",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

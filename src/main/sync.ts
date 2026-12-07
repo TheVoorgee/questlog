@@ -6,6 +6,7 @@
 // - 7DS, Wuthering Waves, HI3, PTCGP: lihat sync-extra.ts
 import type { EventDetail, GameSync, RemoteEvent, SyncProvider, SyncRegion } from '@shared/types'
 import { extraDetail, fetchExtra, isExtraProvider } from './sync-extra'
+import { httpFetch } from './net'
 
 const DAY = 86_400_000
 const UA = 'Mozilla/5.0 Questlog'
@@ -98,7 +99,7 @@ export async function fetchEvents(sync: GameSync, now = Date.now()): Promise<Rem
 
 async function fetchHoyo(sync: GameSync & { provider: HoyoProvider }, now: number): Promise<RemoteEvent[]> {
   const ep = ENDPOINTS[sync.provider]
-  const res = await fetch(ep.url + ep.regions[sync.region], {
+  const res = await httpFetch(ep.url + ep.regions[sync.region], {
     headers: { 'User-Agent': 'Mozilla/5.0 Questlog' },
     signal: AbortSignal.timeout(20_000)
   })
@@ -173,7 +174,7 @@ export async function fetchDetail(provider: SyncProvider, region: SyncRegion, ex
   if (!cached || Date.now() - cached.at > CONTENT_TTL || !cached.items.has(annId)) {
     const ep = ENDPOINTS[provider as HoyoProvider]
     const url = ep.url.replace('/getAnnList?', '/getAnnContent?') + ep.regions[region]
-    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 Questlog' }, signal: AbortSignal.timeout(20_000) })
+    const res = await httpFetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 Questlog' }, signal: AbortSignal.timeout(20_000) })
     if (!res.ok) throw new Error(`Server membalas ${res.status}`)
     const json = (await res.json()) as { retcode: number; message: string; data?: { list?: AnnContent[]; pic_list?: AnnContent[] } }
     if (json.retcode !== 0 || !json.data) throw new Error(json.message || 'Respons tidak valid')
@@ -192,7 +193,7 @@ export async function fetchDetail(provider: SyncProvider, region: SyncRegion, ex
 }
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...(init?.headers ?? {}) }, signal: AbortSignal.timeout(25_000) })
+  const res = await httpFetch(url, { ...init, headers: { 'User-Agent': UA, ...(init?.headers ?? {}) }, signal: AbortSignal.timeout(25_000) })
   if (!res.ok) throw new Error(`Server membalas ${res.status}`)
   return (await res.json()) as T
 }

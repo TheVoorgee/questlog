@@ -71,9 +71,9 @@ function WidgetView({ state }: { state: AppState }) {
 
   return (
     <div className="widget" style={themeVars(HOME_THEME)}>
-      <header className="widget-head">
+      <header className="widget-head" data-tauri-drag-region>
         <Logo size={20} />
-        <b>Questlog</b>
+        <b data-tauri-drag-region>Questlog</b>
         <span className="widget-count" title={`${count} tugas belum selesai`}>
           <Envelope size={22} count={count} />
         </span>

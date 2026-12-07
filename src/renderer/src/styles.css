@@ -2422,3 +2422,36 @@ body.widget-mode .modal-foot {
   font-size: 14px;
   line-height: 1;
 }
+
+/* ---------- Tombol jendela (versi Tauri) ---------- */
+.titlebar.has-wc {
+  padding-right: 0;
+}
+.win-btns {
+  display: flex;
+  align-self: stretch;
+  margin-left: 6px;
+}
+.win-btn {
+  width: 46px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.win-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.win-btn:hover {
+  background: var(--soft);
+}
+.win-btn.close:hover {
+  background: var(--danger);
+  color: #fffaf0;
+}

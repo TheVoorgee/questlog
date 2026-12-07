@@ -8,7 +8,8 @@ Ambil installer terbaru di halaman **[Releases](../../releases/latest)** (file `
 
 - Windows mungkin menampilkan **"Windows protected your PC"** karena installer belum punya tanda tangan digital berbayar. Klik **More info → Run anyway**.
 - Semua data tersimpan di komputer sendiri (`%APPDATA%\Questlog`). Questlog hanya mengambil info event dari sumber publik yang tercantum di bawah, tanpa akun dan tanpa mengirim data kamu.
-- **Versi Electron ini tidak diperbarui rutin.** Update hanya dibuat kalau ada permintaan atau bug. Versi berikutnya direncanakan memakai Tauri.
+- **Versi Electron ini tidak diperbarui rutin.** Update hanya dibuat kalau ada permintaan atau bug.
+- **Versi Tauri (beta)** jauh lebih ringan (installer ±3,5 MB). Cari rilis berlabel *Pre-release* "Tauri, beta" di halaman [Releases](../../releases). Penjelasannya ada di bagian [Versi Tauri](#versi-tauri-beta-v07).
 
 Nama dan logo game milik pemiliknya masing-masing. Questlog adalah aplikasi fan yang tidak berafiliasi dengan developer game mana pun, dan semua maskot di aplikasi adalah gambar original.
 
@@ -68,6 +69,20 @@ Game populer yang dicek tapi **tidak** ditambahkan sebagai sumber: Warframe (rob
 
 **Streak** dihitung per game: naik 1 kalau semua daily harian di game itu beres sebelum jam reset. Kalau ada hari yang bolos, streak kembali ke 0.
 
+## Versi Tauri (beta, v0.7)
+
+Versi kedua Questlog yang memakai [Tauri](https://tauri.app) dan WebView2 bawaan Windows. Installernya jauh lebih kecil, dan saat jendela ditutup ke tray RAM-nya lebih hemat karena jendela benar-benar ditutup (Electron hanya menyembunyikannya). Tampilan dan fiturnya sama dengan versi Electron.
+
+- Pertama kali dibuka, data versi Electron (kalau ada) **disalin** otomatis, jadi kamu bisa mencoba tanpa kehilangan apa pun. Setelah itu data keduanya terpisah (`%APPDATA%\com.questlog.tauri`).
+- Jangan jalankan dua versi bersamaan, nanti notifikasi dan hotkey-nya dobel.
+
+Cara kerjanya: semua logika (data, reducer, sinkron event, waktu bermain) berjalan di TypeScript pada jendela tersembunyi `core` (`src/tauri/core.ts`). Jendela utama dan widget berkomunikasi dengannya lewat event (`src/tauri/client.ts`). Bagian Rust (`src-tauri/src/lib.rs`) hanya mengurus hal sistem: tray, notifikasi Windows, hotkey, daftar proses, autostart, dialog, dan file. Tampilan React (`src/renderer`) dan logika (`src/shared`) dipakai bersama kedua versi.
+
+```powershell
+npm run tauri:dev     # mode pengembangan (butuh Rust + Visual Studio C++ Build Tools)
+npm run tauri:build   # installer di src-tauri/target/release/bundle/nsis/
+```
+
 ## Menjalankan
 
 ```powershell
@@ -88,7 +103,11 @@ Fitur "jalan otomatis saat login Windows" hanya aktif di versi yang sudah di-ins
 - `src/renderer/`: tampilan React (`icons.tsx` berisi maskot original tiap game)
 - `scripts/make-icons.cjs`: render ulang `resources/icon.png` & `tray.png`
 
-Rilis baru: naikkan `version` di `package.json`, perbarui `.github/release-notes.md`, lalu push tag `vX.Y.Z`. GitHub Actions akan membuat installer dan menaruhnya di Releases.
+Rilis baru:
+- Electron: naikkan `version` di `package.json`, perbarui `.github/release-notes.md`, lalu push tag `vX.Y.Z`.
+- Tauri: naikkan `version` di `src-tauri/tauri.conf.json` dan `src-tauri/Cargo.toml`, perbarui `.github/release-notes-tauri.md`, lalu push tag `tauri-vX.Y.Z` (dirilis sebagai beta).
+
+GitHub Actions akan membuat installer dan menaruhnya di Releases.
 
 Jam reset bawaan diasumsikan waktu PC = WIB (Genshin/HSR/ZZZ 03:00, Petit Planet 05:00, Pokémon GO 00:00, FGO 11:00, dst). Semua bisa diubah lewat **Edit game**.
 

@@ -5,6 +5,7 @@
 // - Pokémon TCG Pocket: tabel event Serebii (tanggal saja)
 // Wiki Fandom sengaja tidak dipakai: menolak akses otomatis (tantangan bot Cloudflare) dan ketentuannya melarang scraping.
 import type { EventDetail, GameSync, RemoteEvent, SyncRegion } from '@shared/types'
+import { httpFetch } from './net'
 
 const UA = 'Mozilla/5.0 Questlog'
 const DAY = 86_400_000
@@ -19,7 +20,7 @@ export const isExtraProvider = (p: string): p is ExtraProvider => (EXTRA_PROVIDE
 const details = new Map<string, EventDetail>()
 
 async function get(url: string, init?: RequestInit): Promise<Response> {
-  const res = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...(init?.headers ?? {}) }, signal: AbortSignal.timeout(25_000) })
+  const res = await httpFetch(url, { ...init, headers: { 'User-Agent': UA, ...(init?.headers ?? {}) }, signal: AbortSignal.timeout(25_000) })
   if (!res.ok) throw new Error(`Server membalas ${res.status}`)
   return res
 }
@@ -426,7 +427,7 @@ export function parseSerebiiDates(s: string, now: number): { start: number; end:
 
 async function fetchPtcgp(): Promise<RemoteEvent[]> {
   const res = await get('https://www.serebii.net/tcgpocket/events.shtml')
-  const html = Buffer.from(await res.arrayBuffer()).toString('latin1')
+  const html = latin1(new Uint8Array(await res.arrayBuffer()))
   const now = Date.now()
   const out: RemoteEvent[] = []
   for (const m of html.matchAll(SEREBII_ROW)) {
@@ -545,4 +546,11 @@ async function fetchFgo(): Promise<RemoteEvent[]> {
     })
   }
   return out
+}
+
+/** Decode ISO-8859-1 (tanpa Buffer, supaya jalan juga di versi Tauri). */
+function latin1(bytes: Uint8Array): string {
+  let s = ''
+  for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192))
+  return s
 }

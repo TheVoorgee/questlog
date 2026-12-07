@@ -4,10 +4,12 @@ import type { Action, AppState, EventDetail } from '../shared/types'
 const api = {
   getState: (): Promise<AppState> => ipcRenderer.invoke('state:get'),
   dispatch: (action: Action): Promise<AppState> => ipcRenderer.invoke('state:dispatch', action),
-  onState: (cb: (s: AppState) => void) => {
+  onState: (cb: (s: AppState) => void): (() => void) => {
     const listener = (_e: unknown, s: AppState) => cb(s)
     ipcRenderer.on('state:changed', listener)
-    return () => ipcRenderer.removeListener('state:changed', listener)
+    return () => {
+      ipcRenderer.removeListener('state:changed', listener)
+    }
   },
   updateBadge: (payload: { count: number; tray: string; envelope: string; overlay: string | null }) =>
     ipcRenderer.send('badge:update', payload),

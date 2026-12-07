@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "core",
+  "description": "Jendela tersembunyi yang menjalankan logika aplikasi dan mengambil info event dari sumber publik.",
+  "windows": ["core"],
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "http:default",
+      "allow": [
+        { "url": "https://*.hoyoverse.com/*" },
+        { "url": "https://bbs-api-os.hoyolab.com/*" },
+        { "url": "https://www.hoyolab.com/*" },
+        { "url": "https://umamusume.com/*" },
+        { "url": "https://schaledb.com/*" },
+        { "url": "https://forum.netmarble.com/*" },
+        { "url": "https://wutheringwaves.kurogames.com/*" },
+        { "url": "https://hw-media-cdn-mingchao.kurogame.com/*" },
+        { "url": "https://www.serebii.net/*" },
+        { "url": "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/*" },
+        { "url": "https://api.atlasacademy.io/*" }
+      ]
+    }
+  ]
+}

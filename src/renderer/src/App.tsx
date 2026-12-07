@@ -56,11 +56,11 @@ function Shell({ state }: { state: AppState }) {
 
   return (
     <div className="app" style={themeVars(theme)} data-game={current?.id ?? 'home'}>
-      <div className="titlebar">
+      <div className={`titlebar ${api.win ? 'has-wc' : ''}`} data-tauri-drag-region>
         <Logo size={26} />
-        <b>Questlog</b>
-        {current && <span className="tb-sub">· {current.name}</span>}
-        <span className="spacer" />
+        <b data-tauri-drag-region>Questlog</b>
+        {current && <span className="tb-sub" data-tauri-drag-region>· {current.name}</span>}
+        <span className="spacer" data-tauri-drag-region />
         <button
           className="mode-btn"
           title={state.settings.widgetOpen ? 'Tutup widget mini' : 'Munculkan widget mini (selalu di atas)'}
@@ -76,6 +76,7 @@ function Shell({ state }: { state: AppState }) {
         >
           <Icon name={dark ? 'sun' : 'moon'} size={18} />
         </button>
+        {api.win && <WindowButtons />}
       </div>
 
       <aside className="sidebar">
@@ -169,6 +170,24 @@ function Shell({ state }: { state: AppState }) {
           onClose={() => setGameForm(null)}
         />
       )}
+    </div>
+  )
+}
+
+/** Tombol minimize / maximize / tutup untuk versi Tauri (jendela tanpa bingkai bawaan). */
+function WindowButtons() {
+  const w = api.win!
+  return (
+    <div className="win-btns">
+      <button className="win-btn" title="Kecilkan" onClick={w.minimize}>
+        <svg viewBox="0 0 12 12" width="12" height="12"><path d="M1 6h10" /></svg>
+      </button>
+      <button className="win-btn" title="Perbesar / kembalikan" onClick={w.toggleMaximize}>
+        <svg viewBox="0 0 12 12" width="12" height="12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" /></svg>
+      </button>
+      <button className="win-btn close" title="Tutup" onClick={w.close}>
+        <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2l8 8M10 2l-8 8" /></svg>
+      </button>
     </div>
   )
 }
