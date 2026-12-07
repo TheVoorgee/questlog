@@ -1,0 +1,42 @@
+# Terbitkan folder site/ ke GitHub Pages tiap ada perubahan di main.
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # actions/checkout belum mendukung repo SHA-256, jadi ambil kode dengan git langsung.
+      - name: Ambil kode
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth 1 origin "+$GITHUB_SHA:refs/web" || git fetch -q --depth 1 origin "+$GITHUB_REF:refs/web"
+          git checkout -q refs/web
+          git log --oneline -1
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

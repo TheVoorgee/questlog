@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Questlog: jadwal daily, event &amp; harvest game kamu</title>
+    <meta name="description" content="Questlog adalah aplikasi Windows gratis untuk mencatat daily, event, dan harvest dari banyak game sekaligus. Data tersimpan di PC kamu sendiri." />
+    <meta property="og:title" content="Questlog" />
+    <meta property="og:description" content="Catat daily, event, dan harvest semua game kamu di satu tempat. Gratis, untuk Windows." />
+    <meta property="og:image" content="assets/shots/home.png" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#">
+        <img src="assets/logo.svg" alt="" width="34" height="34" />
+        <span>Questlog</span>
+      </a>
+      <nav>
+        <a href="#fitur">Fitur</a>
+        <a href="#game">Game</a>
+        <a href="#versi">Pilih versi</a>
+        <a href="#tanya">Tanya jawab</a>
+        <a class="gh" href="https://github.com/TheVoorgee/questlog">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Daily nggak kelewat lagi.</h1>
+          <p class="lead">
+            Questlog mencatat daily, event, dan harvest dari semua game kamu di satu jendela.
+            Jam reset tiap game dihitung otomatis, event resmi ditarik sendiri, dan kamu tinggal
+            tekan <b>Done</b>.
+          </p>
+          <div class="cta">
+            <a class="btn btn-main" href="#versi">Download gratis</a>
+            <a class="btn" href="#fitur">Lihat fiturnya</a>
+          </div>
+          <p class="small">Untuk Windows 10/11 · gratis · open source (MIT)</p>
+        </div>
+        <figure class="hero-shot frame">
+          <img src="assets/shots/home.png" alt="Halaman utama Questlog: daftar daily dari Genshin Impact, Honkai: Star Rail dan Growtopia" width="1550" height="1025" />
+        </figure>
+      </section>
+
+      <!-- ============ FITUR ============ -->
+      <section id="fitur" class="block">
+        <h2>Isinya apa aja?</h2>
+        <div class="cards">
+          <article class="card c-orange">
+            <h3>Tiga jenis kegiatan</h3>
+            <p>
+              <b>Daily/Reset</b> ikut jam reset game. <b>Event</b> punya tenggat dan checklist.
+              <b>Harvest</b> untuk timer yang baru jalan lagi setelah kamu tekan Done, misalnya panen
+              atau ekspedisi.
+            </p>
+          </article>
+          <article class="card c-teal">
+            <h3>Event otomatis</h3>
+            <p>
+              Untuk 12 game, daftar event diambil dari sumber resmi atau data komunitas yang
+              terbuka. Tanggal mulai dan selesai langsung masuk, lengkap dengan detailnya.
+            </p>
+          </article>
+          <article class="card c-yellow">
+            <h3>Streak per game</h3>
+            <p>
+              Tiap game punya streak sendiri, plus achievement dan laporan mingguan. Setiap Done
+              minta konfirmasi dulu, jadi nggak ada salah pencet.
+            </p>
+          </article>
+          <article class="card c-teal">
+            <h3>Lacak waktu main</h3>
+            <p>
+              Hubungkan game ke file .exe-nya, lalu Questlog mencatat berapa lama kamu main. Bisa
+              juga mulai dan berhenti manual.
+            </p>
+          </article>
+          <article class="card c-yellow">
+            <h3>Widget mini</h3>
+            <p>
+              Jendela kecil yang selalu di atas, buat dicek sambil main. Buka cepat dengan
+              <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd>.
+            </p>
+          </article>
+          <article class="card c-orange">
+            <h3>Notifikasi sopan</h3>
+            <p>
+              Notifikasi cuma bilang "Ada tugas yang belum selesai" plus jumlahnya. Nggak ada
+              detail yang nongol di layar orang lain.
+            </p>
+          </article>
+        </div>
+        <ul class="extras">
+          <li>Mode gelap</li>
+          <li>Radio lo-fi bawaan</li>
+          <li>Semua bisa disembunyikan</li>
+          <li>Ekspor/impor &amp; backup harian</li>
+          <li>Bahasa Indonesia</li>
+        </ul>
+      </section>
+
+      <!-- ============ SCREENSHOT ============ -->
+      <section class="block shots">
+        <h2>Tampilannya</h2>
+        <div class="shot-row">
+          <figure class="frame">
+            <img src="assets/shots/game.png" alt="Halaman game: streak, waktu main, daily dan event" loading="lazy" width="1550" height="1025" />
+            <figcaption>Halaman per game: streak, waktu main, daily, event.</figcaption>
+          </figure>
+          <figure class="frame">
+            <img src="assets/shots/dark.png" alt="Questlog dalam mode gelap" loading="lazy" width="1550" height="1025" />
+            <figcaption>Mode gelap.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section id="game" class="block">
+        <h2>Game yang sudah ada</h2>
+        <p class="sub">
+          Jam reset sudah diisi. Yang bertanda <span class="tag tag-auto">auto</span> event-nya
+          ikut tersinkron. Game lain bisa kamu tambahkan sendiri.
+        </p>
+        <ul class="games">
+          <li>Genshin Impact <span class="tag tag-auto">auto</span></li>
+          <li>Honkai: Star Rail <span class="tag tag-auto">auto</span></li>
+          <li>Zenless Zone Zero <span class="tag tag-auto">auto</span></li>
+          <li>Honkai Impact 3rd <span class="tag tag-auto">auto</span></li>
+          <li>Petit Planet <span class="tag tag-auto">auto</span></li>
+          <li>Wuthering Waves <span class="tag tag-auto">auto</span></li>
+          <li>Blue Archive <span class="tag tag-auto">auto</span></li>
+          <li>Umamusume: Pretty Derby <span class="tag tag-auto">auto</span></li>
+          <li>7DS Grand Cross <span class="tag tag-auto">auto</span></li>
+          <li>Pokémon TCG Pocket <span class="tag tag-auto">auto</span></li>
+          <li>Pokémon GO <span class="tag tag-auto">auto</span></li>
+          <li>Fate/Grand Order <span class="tag tag-auto">auto</span></li>
+          <li>Arknights</li>
+          <li>Growtopia</li>
+          <li>Naruto Blazing</li>
+        </ul>
+      </section>
+
+      <!-- ============ DOWNLOAD ============ -->
+      <section id="versi" class="block">
+        <h2>Pilih versi</h2>
+        <p class="sub">Isinya sama. Bedanya di ukuran dan mesin di belakangnya.</p>
+        <div class="versions">
+          <article class="ver" data-ver="electron">
+            <div class="ver-head">
+              <h3>Electron</h3>
+              <span class="pill pill-ok">Stabil</span>
+            </div>
+            <p>Versi pertama yang paling lama dipakai. Tidak diperbarui rutin; update hanya kalau ada yang minta.</p>
+            <dl>
+              <div><dt>Installer</dt><dd>± 117 MB</dd></div>
+              <div><dt>RAM di tray</dt><dd>± 279 MB</dd></div>
+            </dl>
+            <a class="btn btn-main dl" href="https://github.com/TheVoorgee/questlog/releases/latest">Download</a>
+            <p class="meta">Memuat info versi…</p>
+          </article>
+          <article class="ver" data-ver="tauri">
+            <div class="ver-head">
+              <h3>Tauri</h3>
+              <span class="pill pill-beta">Beta</span>
+            </div>
+            <p>Versi baru yang jauh lebih kecil dan ringan. Versi-versi berikutnya akan dibuat di sini.</p>
+            <dl>
+              <div><dt>Installer</dt><dd>± 3,4 MB</dd></div>
+              <div><dt>RAM di tray</dt><dd>± 192 MB</dd></div>
+            </dl>
+            <a class="btn btn-teal dl" href="https://github.com/TheVoorgee/questlog/releases">Download</a>
+            <p class="meta">Memuat info versi…</p>
+          </article>
+        </div>
+        <p class="small center">
+          Angka RAM diukur di satu laptop dan bisa beda di PC kamu.
+          Semua versi ada di <a href="https://github.com/TheVoorgee/questlog/releases">halaman Releases</a>.
+        </p>
+      </section>
+
+      <!-- ============ CARA PASANG ============ -->
+      <section class="block">
+        <h2>Cara pasang</h2>
+        <ol class="steps">
+          <li>
+            <b>Download</b> file <code>.exe</code> dari tombol di atas.
+          </li>
+          <li>
+            <b>Jalankan.</b> Windows mungkin menampilkan layar biru "Windows protected your PC",
+            karena aplikasinya belum punya sertifikat berbayar. Klik <b>More info</b>, lalu
+            <b>Run anyway</b>.
+          </li>
+          <li>
+            <b>Selesai.</b> Questlog muncul di Start Menu dan di tray dekat jam.
+          </li>
+        </ol>
+        <p class="note">
+          Pindah dari Electron ke Tauri? Saat pertama dibuka, versi Tauri otomatis menyalin data dari
+          versi Electron. Data lama tidak diubah.
+        </p>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="tanya" class="block">
+        <h2>Tanya jawab</h2>
+        <div class="faq">
+          <details>
+            <summary>Gratis?</summary>
+            <p>Gratis, tanpa iklan, tanpa akun. Kodenya terbuka di GitHub dengan lisensi MIT.</p>
+          </details>
+          <details>
+            <summary>Data saya disimpan di mana?</summary>
+            <p>
+              Di PC kamu sendiri, di folder AppData. Questlog tidak punya server dan tidak mengirim
+              datamu ke mana pun. Internet dipakai hanya untuk mengambil daftar event game.
+            </p>
+          </details>
+          <details>
+            <summary>Ada versi HP?</summary>
+            <p>Belum. Untuk sekarang Questlog hanya untuk Windows.</p>
+          </details>
+          <details>
+            <summary>Game saya belum ada, bisa ditambah?</summary>
+            <p>
+              Bisa. Tambahkan game sendiri dari aplikasi, atur jam resetnya, lalu isi daily dan
+              event manual. Kalau mau game tertentu dapat sinkron event otomatis, buka
+              <a href="https://github.com/TheVoorgee/questlog/issues">Issues di GitHub</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Kenapa antivirus atau SmartScreen curiga?</summary>
+            <p>
+              Installer belum ditandatangani dengan sertifikat berbayar, jadi Windows belum
+              "kenal". Installer dibuat otomatis oleh GitHub Actions dari kode yang bisa kamu cek
+              sendiri.
+            </p>
+          </details>
+          <details>
+            <summary>Pakai Electron atau Tauri?</summary>
+            <p>
+              Kalau mau yang paling teruji, Electron. Kalau mau yang kecil dan ringan dan nggak
+              keberatan dengan label beta, Tauri.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <img src="assets/logo.svg" alt="" width="22" height="22" /> Questlog · lisensi MIT ·
+        <a href="https://github.com/TheVoorgee/questlog">kode di GitHub</a>
+      </p>
+      <p class="small">
+        Questlog adalah proyek buatan penggemar dan tidak berafiliasi dengan pembuat game mana pun.
+        Nama game adalah merek dagang pemiliknya masing-masing. Ikon di aplikasi adalah maskot
+        orisinal, bukan karakter resmi.
+      </p>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

@@ -4,7 +4,9 @@ Asisten jadwal game untuk PC (Electron + React). Mencatat daily, event, dan harv
 
 ## Download
 
-Ambil installer terbaru di halaman **[Releases](../../releases/latest)** (file `Questlog-Setup-….exe` di bagian *Assets*). Khusus Windows 10/11 64-bit.
+Penjelasan lengkap dan tombol download ada di website: **https://thevoorgee.github.io/questlog/**
+
+Atau ambil installer terbaru di halaman **[Releases](../../releases/latest)** (file `Questlog-Setup-….exe` di bagian *Assets*). Khusus Windows 10/11 64-bit.
 
 - Windows mungkin menampilkan **"Windows protected your PC"** karena installer belum punya tanda tangan digital berbayar. Klik **More info → Run anyway**.
 - Semua data tersimpan di komputer sendiri (`%APPDATA%\Questlog`). Questlog hanya mengambil info event dari sumber publik yang tercantum di bawah, tanpa akun dan tanpa mengirim data kamu.
