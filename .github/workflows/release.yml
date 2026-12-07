@@ -12,7 +12,15 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout belum mendukung repo SHA-256, jadi ambil kode dengan git langsung.
+      - name: Ambil kode
+        shell: bash
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth 1 origin "+$GITHUB_REF:refs/rilis"
+          git checkout -q refs/rilis
+          git log --oneline -1
 
       - uses: actions/setup-node@v4
         with:
