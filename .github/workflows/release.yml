@@ -1,0 +1,45 @@
+# Bikin installer Windows dan rilis di GitHub tiap ada tag versi baru (misal v0.6.0).
+name: Rilis
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Cek tipe
+        run: npm run typecheck
+
+      - name: Build installer
+        run: |
+          npx electron-vite build
+          npx electron-builder --win --publish never
+
+      - name: Unggah ke GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$GITHUB_REF_NAME"
+          FILE=$(ls release/Questlog-Setup-*.exe | head -n 1)
+          NOTES=.github/release-notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" --title "Questlog ${TAG#v}" --notes-file "$NOTES"
+          fi
